@@ -188,6 +188,9 @@ importers:
       bencode:
         specifier: ^2.0.3
         version: 2.0.3
+      debug:
+        specifier: ^4.4.3
+        version: 4.4.3(supports-color@7.2.0)
       ws:
         specifier: ^8.23.4
         version: 8.23.4
@@ -207,9 +210,6 @@ importers:
       c8:
         specifier: ^12.0.0
         version: 12.0.0
-      debug:
-        specifier: ^4.4.3
-        version: 4.4.3(supports-color@7.2.0)
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(supports-color@7.2.0)
