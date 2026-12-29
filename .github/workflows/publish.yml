@@ -16,12 +16,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
         with:
-          node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
-      - name: Verify npm version (must be >= 11.5.1 for OIDC)
-        run: npm --version
-      - run: npm install
-      - run: npm publish --access public
+          runtime: node@24
+          install: false
+      - run: pnpm publish --access public
