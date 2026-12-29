@@ -161,6 +161,17 @@ test('ping(port, host)', (t) => {
     });
 });
 
+test('cookie length', (t) => {
+  t.plan(1);
+  const client = new Client();
+  sinon.stub(client.socket, 'send').callsFake((message) => {
+    const { id } = decode(message);
+    t.ok(id.length <= 32, 'rtpengine accepts cookies of up to 32 characters');
+    client.close();
+  });
+  client.ping(22222, '35.195.250.243', () => {});
+});
+
 test('ping using callback', (t) => {
   t.plan(1);
   const client = new Client();
